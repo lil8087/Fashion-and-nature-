@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="pleasureforyou — a little pleasure in every day. Lifestyle, beauty and fashion inspiration.">
+  <meta name="theme-color" content="#f7efeb">
+  <title>pleasureforyou — A little pleasure in every day</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #faf6f2; --paper: #fffdfb; --pink: #ead4d0; --rose: #b77f7b;
+      --ink: #493a38; --muted: #887875; --line: #eadfda; --sage: #dfe4da;
+      --serif: "Playfair Display", Georgia, serif; --sans: "DM Sans", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    .announcement { text-align:center; padding:10px 16px; background:#ead8d3; color:#765d59; font-size:10px; letter-spacing:.18em; text-transform:uppercase; }
+    header { max-width:1240px; margin:auto; padding:25px 6.5%; display:flex; align-items:center; justify-content:space-between; gap:22px; }
+    .logo { font-family:var(--serif); font-size:29px; letter-spacing:-1.4px; white-space:nowrap; }
+    .logo span { color:var(--rose); }
+    nav { display:flex; gap:30px; align-items:center; }
+    nav a { font-size:10px; text-transform:uppercase; letter-spacing:.16em; color:var(--muted); transition:color .2s; }
+    nav a:hover { color:var(--rose); }
+    .nav-cta { border:1px solid #c9a5a0; padding:12px 17px; color:#765d59; }
+    .hero { max-width:1240px; margin:0 auto; padding:24px 6.5% 72px; display:grid; grid-template-columns: .9fr 1.1fr; align-items:center; gap:6%; }
+    .eyebrow { color:var(--rose); text-transform:uppercase; letter-spacing:.22em; font-size:10px; font-weight:600; }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { font:400 clamp(48px,6vw,82px)/1.07 var(--serif); letter-spacing:-2.4px; margin:20px 0 22px; }
+    h1 em { color:var(--rose); font-weight:400; }
+    .intro { color:var(--muted); font:15px/1.9 var(--sans); max-width:420px; }
+    .button { display:inline-block; margin-top:20px; background:var(--ink); color:white; padding:16px 23px; font-size:10px; letter-spacing:.16em; text-transform:uppercase; transition:transform .2s, background .2s; }
+    .button:hover { transform:translateY(-2px); background:var(--rose); }
+    .hero-art { min-height:550px; position:relative; }
+    .hero-photo { position:absolute; inset:0 8% 0 9%; background:url("https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=85") center 35%/cover; }
+    .hero-photo:after { content:""; position:absolute; inset:14px -14px -14px 14px; border:1px solid #cda9a2; z-index:-1; }
+    .hero-note { position:absolute; bottom:28px; left:0; background:var(--paper); padding:20px 24px; box-shadow:0 10px 35px #493a3812; max-width:210px; }
+    .hero-note strong { display:block; font:italic 20px var(--serif); font-weight:400; }
+    .hero-note small { display:block; color:var(--muted); font-size:9px; letter-spacing:.13em; text-transform:uppercase; margin-top:8px; }
+    .side-stamp { position:absolute; right:0; top:30px; writing-mode:vertical-rl; color:var(--rose); letter-spacing:.25em; font-size:9px; text-transform:uppercase; }
+    .ticker { border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:18px 10px; text-align:center; color:#9c7772; font:italic 18px var(--serif); letter-spacing:.04em; }
+    .section { max-width:1240px; margin:auto; padding:90px 6.5%; }
+    .section-heading { text-align:center; max-width:570px; margin:0 auto 42px; }
+    .section-heading h2 { font:400 clamp(35px,4vw,48px)/1.15 var(--serif); margin:13px 0; }
+    .section-heading p { color:var(--muted); font-size:13px; line-height:1.8; }
+    .categories { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+    .category { position:relative; min-height:390px; overflow:hidden; background:#e8d9d3; }
+    .category img { width:100%; height:390px; object-fit:cover; display:block; transition:transform .6s; }
+    .category:hover img { transform:scale(1.04); }
+    .category-label { position:absolute; left:17px; right:17px; bottom:17px; padding:20px; background:#fffdfbeF; text-align:center; }
+    .category-label span { color:var(--rose); font-size:9px; text-transform:uppercase; letter-spacing:.2em; }
+    .category-label h3 { font:400 27px var(--serif); margin:7px 0 0; }
+
+    .gallery-grid { display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:220px; gap:14px; }
+    .gallery-tile { position:relative; overflow:hidden; background:#eadbd6; margin:0; }
+    .gallery-tile:nth-child(1), .gallery-tile:nth-child(6) { grid-row:span 2; }
+    .gallery-tile:nth-child(4) { grid-column:span 2; }
+    .gallery-tile img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s; }
+    .gallery-tile:hover img { transform:scale(1.05); }
+    .gallery-tile figcaption { position:absolute; left:12px; bottom:12px; background:#fffdfbef; padding:10px 13px; color:#765d59; font:italic 17px var(--serif); }
+    .gallery-footnote { text-align:center; color:var(--muted); font-size:11px; margin:22px auto 0; line-height:1.8; }
+    @media(max-width:760px) { .gallery-grid { grid-template-columns:repeat(2,1fr); grid-auto-rows:190px; gap:10px; } .gallery-tile:nth-child(4) { grid-column:span 1; } }
+
+
+    .gallery-tile { cursor:zoom-in; border:0; padding:0; width:100%; text-align:inherit; }
+    .lightbox { position:fixed; inset:0; z-index:1000; display:none; align-items:center; justify-content:center; padding:24px; background:rgba(35,27,26,.91); }
+    .lightbox.open { display:flex; }
+    .lightbox img { max-width:min(92vw,1100px); max-height:84vh; object-fit:contain; box-shadow:0 12px 50px #0005; }
+    .lightbox-close { position:absolute; top:18px; right:22px; border:1px solid #ffffff80; background:#fff; color:#493a38; border-radius:50%; width:42px; height:42px; font-size:24px; cursor:pointer; }
+    .lightbox-caption { position:absolute; bottom:18px; color:#fff8f5; font:italic 19px var(--serif); text-align:center; }
+
+    .about { background:#eee4df; }
+    .about-inner { max-width:1080px; margin:auto; padding:84px 6.5%; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:8%; }
+    .about-photo { height:440px; background:url("https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1000&q=85") center 30%/cover; }
+    .about-copy h2 { font:400 clamp(38px,4vw,52px)/1.15 var(--serif); margin:16px 0; }
+    .about-copy p { color:#796b67; font-size:13px; line-height:2; }
+    .signature { font:italic 26px var(--serif); color:var(--rose); margin-top:24px; }
+    .quote { max-width:850px; margin:auto; padding:88px 6.5%; text-align:center; }
+    .quote blockquote { margin:15px 0; font:italic clamp(28px,4vw,43px)/1.35 var(--serif); color:#765d59; }
+    .quote p { color:var(--muted); font-size:9px; text-transform:uppercase; letter-spacing:.2em; }
+    .footer { background:#493a38; color:#f8efeb; padding:55px 6.5% 28px; text-align:center; }
+    .footer .logo { font-size:34px; }
+    .footer .logo span { color:#e0b9b2; }
+    .footer p { color:#d5c2bd; font:italic 17px var(--serif); margin:12px 0 25px; }
+    .footer nav { justify-content:center; flex-wrap:wrap; gap:22px; }
+    .footer nav a { color:#e5d5d0; }
+    .copyright { border-top:1px solid #ffffff26; margin:35px auto 0; padding-top:20px; color:#c8b4af; font-size:9px; letter-spacing:.12em; }
+    @media(max-width:760px) {
+      header { padding:21px 6%; flex-wrap:wrap; }
+      nav { order:3; width:100%; justify-content:center; gap:18px; flex-wrap:wrap; }
+      nav a { font-size:9px; }
+      .nav-cta { display:none; }
+      .hero { grid-template-columns:1fr; padding:28px 6% 58px; gap:35px; }
+      .hero-art { min-height:430px; }
+      .hero-photo { inset:0 7% 0 5%; }
+      .side-stamp { right:0; }
+      .categories { grid-template-columns:1fr; gap:16px; }
+      .category,.category img { min-height:340px; height:340px; }
+      .section { padding:68px 6%; }
+      .about-inner { grid-template-columns:1fr; gap:35px; padding:65px 6%; }
+      .about-photo { height:390px; }
+      .quote { padding:65px 8%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">A little reminder to enjoy the lovely little things</div>
+  <header>
+    <a class="logo" href="#home">pleasure<span>foryou.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#about">My story</a><a href="#discover">Explore</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="#discover">Explore the edit ↗</a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div>
+        <div class="eyebrow">Lifestyle · Beauty · Fashion</div>
+        <h1>A little pleasure<br>in <em>every day.</em></h1>
+        <p class="intro">A curated corner of the internet by Lila, for beautiful details, everyday inspiration and the little things that make life feel special. So happy you're here.</p>
+        <a class="button" href="#discover">Come on in&nbsp; ↗</a>
+      </div>
+      <div class="hero-art" aria-label="Fashion-inspired editorial photograph">
+        <div class="hero-photo"></div>
+        <div class="side-stamp">The pleasure edit · Est. 2026</div>
+        <div class="hero-note"><strong>Find joy in the details.</strong><small>Make yourself at home</small></div>
+      </div>
+    </section>
+
+    <div class="ticker">little luxuries · lovely finds · everyday inspiration · little luxuries</div>
+
+    <section class="section" id="discover">
+      <div class="section-heading">
+        <div class="eyebrow">The pleasure edit</div>
+        <h2>Explore what you love.</h2>
+        <p>A few of my favourite corners of everyday life. Take a look around and find a little inspiration for your day.</p>
+      </div>
+      <div class="categories">
+        <a class="category" href="#about">
+          <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85" alt="Chic everyday fashion inspiration">
+          <div class="category-label"><span>01 · Personal style</span><h3>Fashion</h3></div>
+        </a>
+        <a class="category" href="#about">
+          <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=85" alt="Beauty and makeup products">
+          <div class="category-label"><span>02 · Little rituals</span><h3>Beauty</h3></div>
+        </a>
+        <a class="category" href="#about">
+          <img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=900&q=85" alt="Calm and cozy lifestyle details">
+          <div class="category-label"><span>03 · Everyday moments</span><h3>Lifestyle</h3></div>
+        </a>
+      </div>
+    </section>
+
+
+    <section class="section" id="gallery">
+      <div class="section-heading">
+        <div class="eyebrow">Little things, lovely moments</div>
+        <h2>The Little Things Gallery.</h2>
+        <p>A moodboard of pretty details, personal style, beauty favourites and everyday inspiration. A little collection of things that make me smile.</p>
+      </div>
+      <div class="gallery-grid">
+        <button class="gallery-tile" type="button" aria-label="Enlarge gallery photo"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=85" alt="Neutral-toned fashion inspiration"><figcaption>Personal style</figcaption></button>
+        <button class="gallery-tile" type="button" aria-label="Enlarge gallery photo"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=85" alt="Beauty and makeup collection"><figcaption>Beauty moments</figcaption></button>
+        <button class="gallery-tile" type="button" aria-label="Enlarge gallery photo"><img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=800&q=85" alt="Calm home and lifestyle details"><figcaption>Slow living</figcaption></button>
+        <button class="gallery-tile" type="button" aria-label="Enlarge gallery photo"><img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1000&q=85" alt="Soft self-care and skincare inspiration"><figcaption>Little rituals</figcaption></button>
+        <button class="gallery-tile" type="button" aria-label="Enlarge gallery photo"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=85" alt="Chic fashion editorial portrait"><figcaption>Outfit inspiration</figcaption></button>
+        <button class="gallery-tile" type="button" aria-label="Enlarge gallery photo"><img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=85" alt="Soft flowers in natural light"><figcaption>Pretty details</figcaption></button>
+      </div>
+      <p class="gallery-footnote">A little inspiration for your everyday ♡<br>These are curated inspiration photos; you can replace them with your own images whenever you're ready.</p>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about-inner">
+        <div class="about-photo" role="img" aria-label="Personal style editorial portrait"></div>
+        <div class="about-copy">
+          <div class="eyebrow">A warm hello</div>
+          <h2>A little hello from Lila.</h2>
+          <p>Hi, I'm Lila. Welcome to my little corner of the internet, where lifestyle, beauty, fashion and everyday pleasures come together. Think thoughtful details, things worth sharing, and simple ways to bring a little more joy into the everyday.</p>
+          <p>This is your invitation to browse, get inspired and make yourself at home. More lovely things are always on the way.</p>
+          <div class="signature">With love, Lila ♡</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote">
+      <div class="eyebrow">A little note to remember</div>
+      <blockquote>“You deserve to find beauty in the ordinary, and joy in the everyday.”</blockquote>
+      <p>Take what you need · Leave a little sparkle</p>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <a class="logo" href="#home">pleasure<span>foryou.</span></a>
+    <p>A little pleasure in every day.</p>
+    <nav aria-label="Footer navigation">
+      <a href="#home">Home</a><a href="#about">My story</a><a href="#discover">Explore</a><a href="#gallery">Gallery</a>
+    </nav>
+    <div class="copyright">© 2026 PLEASUREFORYOU · MADE WITH A LITTLE LOVE</div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged gallery photo">
+    <button class="lightbox-close" type="button" aria-label="Close enlarged photo">×</button>
+    <img id="lightbox-image" alt="">
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+  <script>
+    (() => {
+      const box = document.getElementById('lightbox');
+      const largeImage = document.getElementById('lightbox-image');
+      const caption = document.getElementById('lightbox-caption');
+      const closeButton = box.querySelector('.lightbox-close');
+      const close = () => { box.classList.remove('open'); largeImage.src = ''; };
+      document.querySelectorAll('.gallery-tile').forEach(tile => {
+        tile.addEventListener('click', () => {
+          const image = tile.querySelector('img');
+          largeImage.src = image.src.replace(/w=\d+/, 'w=1600');
+          largeImage.alt = image.alt;
+          caption.textContent = tile.querySelector('figcaption').textContent;
+          box.classList.add('open');
+          closeButton.focus();
+        });
+      });
+      closeButton.addEventListener('click', close);
+      box.addEventListener('click', event => { if (event.target === box) close(); });
+      document.addEventListener('keydown', event => { if (event.key === 'Escape') close(); });
+    })();
+  </script>
+
+</body>
+</html>
